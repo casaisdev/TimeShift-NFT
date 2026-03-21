@@ -19,10 +19,7 @@ async function main() {
     uri = await contract.tokenURI(tokenId);
   } catch (err) {
     // If token does not exist, try tokenId - 1
-    if (
-      err.message &&
-      (err.message.includes("Token does not exist") || err.message.includes("Token no existe"))
-    ) {
+    if (err.message && err.message.includes("Token does not exist")) {
       tokenId = tokenId - 1;
       try {
         uri = await contract.tokenURI(tokenId);
